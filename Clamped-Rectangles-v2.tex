@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\pdfminorversion=4
+\pdfobjcompresslevel=0
+\pdfmapfile{+lm.map}
+\pdfmapfile{+cm.map}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,microtype,fancyhdr}
+\usepackage[paperwidth=595bp,paperheight=842bp,left=53bp,right=53bp,top=62bp,bottom=61bp,headheight=21bp,headsep=13bp,footskip=29bp]{geometry}
+\definecolor{ink}{HTML}{13293B}
+\definecolor{sea}{HTML}{00675D}
+\definecolor{slate}{HTML}{415E6C}
+\definecolor{rulegray}{HTML}{95B6B4}
+\usepackage[pdfencoding=auto,colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={Laurits Nitter Rognerud},pdftitle={The first clamped-plate eigenvalue of a rectangle},pdfsubject={Version 2. AI produced the proof. No human expert has reviewed it.}]{hyperref}
+\input glyphtounicode
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\runtxt}{\sffamily\fontsize{8.6}{10}\selectfont}
+\newcommand{\fhead}{SPECTRAL GEOMETRY\quad / \quad RESEARCH NOTE}
+\fancyhead[L]{\runtxt\bfseries\color{sea}\fhead}
+\fancyhead[R]{\runtxt\color{slate}VERSION 2\qquad 22 DECEMBER 2026}
+\fancyfoot[L]{\runtxt\color{slate}Laurits Nitter Rognerud\quad / \quad AI-generated proof. No human expert has reviewed it.}
+\fancyfoot[R]{\runtxt\bfseries\color{sea}\thepage\enspace / \enspace 3}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}\vskip 4pt}
+\renewcommand{\footrulewidth}{.55pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.035}
+\newcommand{\parttitle}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\pagehead}[1]{{\fontsize{20}{23}\selectfont\bfseries #1\par}}
+\newcommand{\reftext}[2]{\par\hangindent=21pt\hangafter=1\noindent\makebox[21pt][l]{\color{sea}\textbf{[#1]}}#2\par}
+\newcommand{\lit}[1]{{\sffamily\color{slate}#1}}
+\begin{document}
+\color{ink}
+\raggedbottom
+{\fontsize{22}{25}\selectfont\bfseries The first clamped-plate eigenvalue\\of a rectangle\par}
+{\sffamily\large\bfseries Laurits Nitter Rognerud\par}
+{\sffamily\small\color{slate}AI produced the proof. No human expert has reviewed it.\par}
+
+Among rectangles of a given area, the square uniquely minimizes the first clamped-plate eigenvalue up to rigid motions. We obtain a quantitative lower bound by separating the symmetric and antisymmetric parts of a test function under exchange of the coordinates.
+
+\parttitle{Theorem}
+For a rectangle $\Omega$, define the first clamped-plate eigenvalue by
+\[
+ \lambda(\Omega)=\inf_{0\ne f\in H^2_0(\Omega)}
+ \frac{\int_\Omega|\Delta f|^2}{\int_\Omega |f|^2}.
+\]
+Here $H^2_0(\Omega)$ is the closure of the smooth compactly supported functions in the Sobolev norm of order two. It imposes $f=\partial_\nu f=0$ on the sides, where $\nu$ is the outward unit normal. We use real functions. For $r>0$, set
+\[
+ R_r=(0,\sqrt r)\times(0,1/\sqrt r),\quad S=R_1,\quad
+ \mu=\lambda(S),\quad c=\tfrac12(r^2+r^{-2}).
+\]
+Let $k=4.73004074486\ldots$ be the first positive root of $\cos k\cosh k=1$. Write
+\[
+ b=k^4=500.5639017404\ldots,\qquad L=\mu-2b-2\pi^4.
+\]
+Then $L\ge0$ and
+\[
+ \boxed{\ \lambda(R_r)-\mu\ \ge\ (c-1)\left(2b-\frac{L}{c}\right)
+ \ \ge\ (c-1)\big(4b+2\pi^4-1296\big).\ } \tag{1}
+\]
+The explicit coefficient is $4b+2\pi^4-1296=901.0737890297\ldots$. Since $c-1=(r-r^{-1})^2/2$, equality with the square occurs only for $r=1$. Dilation by $\sqrt A$ to area $A>0$ multiplies the eigenvalue difference and its lower bound by $A^{-2}$.
+
+\parttitle{1. Pull the form back to the square}
+Set $u(x,y)=f(\sqrt r\,x,y/\sqrt r)$ on $S$. This map preserves area and the clamped conditions. With norms in $L^2(S)$, put
+\[
+ N(u)=\|u\|^2,\quad X(u)=\|u_{xx}\|^2,\quad Y(u)=\|u_{yy}\|^2,\quad Z(u)=\|u_{xy}\|^2.
+\]
+Two integrations by parts give $\int_S u_{xx}u_{yy}=Z(u)$, initially for smooth compactly supported functions and then by density. Thus the numerator becomes
+\[
+ Q_r(u)=r^{-2}X(u)+r^2Y(u)+2Z(u). \tag{2}
+\]
+The infimum of $\|g''\|^2/\|g\|^2$ over nonzero $g\in H^2_0(0,1)$ is $b$ [1, 2]. Indeed, a normalized minimizing sequence is bounded in $H^2_0(0,1)$. Compactness in $L^2(0,1)$ and weak lower semicontinuity give a minimizer, with Euler equation $g''''=b g$. For the equation $g''''=t^4g$ with $t>0$, clamping at zero leaves the two basis functions $\cosh(tx)-\cos(tx)$ and $\sinh(tx)-\sin(tx)$. The conditions $g(1)=g'(1)/t=0$ have determinant $2(1-\cos t\cosh t)$. The least positive root therefore gives $b=k^4$.
+
+Applying this one-dimensional bound on each coordinate line and passing by density shows that $X-bN$ and $Y-bN$ are nonnegative quadratic forms.
+\newpage
+\pagehead{The cost of breaking symmetry}
+\parttitle{2. Separate the two symmetry classes}
+Write $u=v+w$, where
+\[
+ v(x,y)=\tfrac12\big(u(x,y)+u(y,x)\big),\qquad
+ w(x,y)=\tfrac12\big(u(x,y)-u(y,x)\big).
+\]
+Both belong to $H^2_0(S)$. The forms $N$, $Z$ and $F=X+Y-2bN$ are invariant under coordinate exchange, so each splits additively across $v$ and $w$. The form $Y-X$ changes sign. Its associated symmetric bilinear form $D$ thus satisfies $D(v,v)=D(w,w)=0$.
+
+Set $P=Y-bN$ and $T=X-bN$. Cauchy--Schwarz for these two nonnegative forms and then for pairs of real numbers gives
+\[
+ |D(v,w)|\le\sqrt{P(v)P(w)}+\sqrt{T(v)T(w)}
+ \le\sqrt{F(v)F(w)}.
+\]
+Put $s=(r^2-r^{-2})/2$, so $c^2-s^2=1$. Expanding (2) gives
+\begin{align*}
+ Q_r(u)&=2bcN(u)+2Z(u)+c[F(v)+F(w)]+2sD(v,w)\\
+       &\ge 2bcN(u)+2Z(u)+\tfrac1c F(v). \tag{3}
+\end{align*}
+Indeed, the difference between the two lines is at least
+$\big(\sqrt{cF(w)}-|s|\sqrt{F(v)/c}\big)^2$.
+
+\parttitle{3. The mixed derivative controls the antisymmetric part}
+For $h\in H^2_0(S)$, let $h_{mn}$ be its coefficients in the orthonormal basis $2\sin(m\pi x)\sin(n\pi y)$ for positive integers $m,n$. Integration by parts and Parseval's identity in the cosine basis give
+\[
+ Z(h)=\pi^4\sum_{m,n\ge1}m^2n^2|h_{mn}|^2.
+\]
+The zero-frequency terms vanish by the boundary conditions. Thus $Z(h)\ge\pi^4N(h)$. For $w$, antisymmetry gives $w_{mm}=0$ for each $m$, so $mn\ge2$ on every remaining mode and $2Z(w)\ge8\pi^4N(w)$.
+
+By (2), $\mu\ge 2b+2\pi^4$, hence $L\ge0$. For the upper bound take $u(x,y)=g(x)g(y)$ with $g(x)=x^2(1-x)^2$. Direct integration gives $\|g'\|^2/\|g\|^2=12$ and $\|g''\|^2/\|g\|^2=504$, so $\mu\le2(504)+2(12)^2=1296$.
+
+For $v$, use $Q_1(v)\ge\mu N(v)$ and $c\ge1$ to obtain
+\[
+ 2Z(v)+\tfrac1c F(v)
+ =\frac{Q_1(v)-2bN(v)}{c}+2(1-\tfrac1c)Z(v)
+ \ge (2\pi^4+L/c)N(v).
+\]
+For $w$, the mixed derivative alone supplies the same coefficient, since
+\[
+ 2\pi^4+L/c\le\mu-2b\le1296-2k^4<8\pi^4. \tag{4}
+\]
+Numerically, the two endpoints of the last inequality are $294.8722$ and $779.2727$ to four decimal places. The comparison also follows without rounding. On $(0,\pi/2)$, $\tan t>\tanh t$ makes $\cos t\cosh t$ strictly decreasing. The product is nonpositive on $[\pi/2,3\pi/2]$, so $k>3\pi/2$. Consequently $2k^4+8\pi^4>(145/8)\pi^4>1296$.
+
+Substituting in (3) and taking the infimum yields $\lambda(R_r)\ge2bc+2\pi^4+L/c$. Subtracting $\mu$ gives $(c-1)(2b-L/c)$ as a lower bound. Finally,
+\[
+ 2b-L/c\ge 2b-L=4b+2\pi^4-\mu\ge4b+2\pi^4-1296>0,
+\]
+where positivity follows from $k>3\pi/2$. This proves (1).\hfill\rule{5pt}{5pt}
+\newpage
+\pagehead{Prior work and search record}
+\parttitle{What the comparison adds}
+Buoso and Freitas [2, Theorem A] proved that a minimizing rectangle exists and has aspect ratio at most $1.066459$. Their Theorem 3.5 uses the same clamped-beam constant $b=k^4$. With their side length $a=\sqrt r$, the two lower bounds read
+\[
+ \begin{aligned}
+ \text{Buoso and Freitas [2]}\qquad &\lambda(R_r)\ge 2bc+2\pi^4,\\
+ \text{Equation (1) above}\qquad &\lambda(R_r)\ge 2bc+2\pi^4+L/c.
+ \end{aligned}
+\]
+At $r=1$, the term $L/c$ recovers the full difference between the beam bound and the square eigenvalue. Controlling this term for $c$ close to one gives the comparison for rectangles arbitrarily close to the square. Owen [1] studied long rectangles. Krej\v ci\v r\'ik, Lotoreichik and Sannipoli [3] used a symmetry decomposition for the Dirac operator and explicitly described the clamped-plate question as open on 14 December 2026.
+
+\parttitle{Search completed on 22 December 2026}
+The search found no earlier proof that the square minimizes the first clamped-plate eigenvalue over all rectangles of fixed area, or of the bound in (1). This finding is limited to the public records searched. Recent submissions, unindexed files and results embedded in papers on other subjects could have been missed. We make no priority claim.
+
+\textbf{arXiv.} Title, abstract and full-text searches included \lit{“clamped plate” rectangle minimization square first eigenvalue biharmonic}, \lit{“biharmonic” “rectangles” Buoso Freitas square optimality}, \lit{“1.066459” rectangles Buoso Freitas principal} and \lit{“clamped rectangular plates” eigenvalue aspect ratio square minimized fundamental frequency}. The closest results were [1--3].
+
+\textbf{GitHub.} Searches covered public repository descriptions, READMEs, indexed code, commits and issues. Terms included the title of [2], \lit{1908.06483}, \lit{2612.22194}, \lit{“clamped plate” “fixed area” “square”}, \lit{“biharmonic” “1.066459”} and \lit{“rectangle” “clamped” “500.5639”}. Searches used both \lit{“square minimizes”} and \lit{“square minimises”}. The repositories \href{https://github.com/Vexpatrix/clamped-plate-parity}{Vexpatrix/clamped-plate-parity} and \href{https://github.com/SRestia/rayleigh-clamped-plate}{SRestia/rayleigh-clamped-plate} concern eigenfunction parity under compression and comparison with the ball, respectively.
+
+\textbf{Zenodo.} Four catalogue searches used the following combinations. Each linked phrase opens the corresponding query. Counts precede deduplication.
+\par\begingroup\small
+\setlength{\parskip}{2pt}
+\reftext{a}{\href{https://zenodo.org/search?q=\%28\%22clamped\%20plate\%22\%20OR\%20\%22clamped\%20plates\%22\%20OR\%20biharmonic\%20OR\%20\%22bi-Laplacian\%22\%29\%20AND\%20\%28rectangles\%20OR\%20rectangle\%20OR\%20rectangular\%29}{Clamped plate, biharmonic or bi-Laplacian} with rectangle, rectangles or rectangular (10).}
+\reftext{b}{\href{https://zenodo.org/search?q=\%28clamped\%20OR\%20\%22built-in\%22\%29\%20AND\%20\%28rectangles\%20OR\%20rectangle\%20OR\%20rectangular\%29\%20AND\%20\%28\%22fixed\%20area\%22\%20OR\%20\%22equal\%20area\%22\%20OR\%20\%22constant\%20area\%22\%20OR\%20\%22same\%20area\%22\%20OR\%20\%22given\%20area\%22\%20OR\%20\%22prescribed\%20area\%22\%20OR\%20eigenvalue\%20OR\%20eigenvalues\%29}{Clamped or built-in rectangles} with fixed-area variants or eigenvalue terms (9).}
+\reftext{c}{\href{https://zenodo.org/search?q=\%28\%28\%22clamped\%20plate\%22\%20OR\%20\%22clamped\%20plates\%22\%20OR\%20biharmonic\%20OR\%20\%22bi-Laplacian\%22\%29\%20OR\%20bilaplacian\%29\%20AND\%20\%28\%22first\%20eigenvalue\%22\%20OR\%20\%22principal\%20eigenvalue\%22\%20OR\%20\%22fundamental\%20tone\%22\%20OR\%20\%22fundamental\%20frequency\%22\%20OR\%20\%22lowest\%20eigenvalue\%22\%20OR\%20\%22first\%20Dirichlet\%20eigenvalue\%22\%20OR\%20\%22square\%20minimises\%22\%20OR\%20\%22square\%20minimizes\%22\%29}{Plate and operator terms} with first eigenvalue, fundamental tone or square optimality (4).}
+\reftext{d}{\href{https://zenodo.org/search?q=\%28rectangles\%20OR\%20rectangle\%20OR\%20rectangular\%29\%20AND\%20\%28\%22square\%20minimizes\%22\%20OR\%20\%22square\%20minimises\%22\%20OR\%20\%22square\%20is\%20the\%20unique\%20minimizer\%22\%20OR\%20\%22optimal\%20rectangle\%22\%20OR\%20\%22optimal\%20rectangles\%22\%20OR\%20\%22Buoso\%22\%20OR\%20\%221908.06483\%22\%20OR\%20bilaplacian\%29}{Rectangle terms} with optimality phrases, Buoso, 1908.06483 or bilaplacian (1).}
+\endgroup
+All titles were screened. The numerical study [4] tested aspect ratios $1$, $1.5$, $2$ and $2.5$. Records \href{https://zenodo.org/records/25338742}{25338742} and \href{https://zenodo.org/records/25223605}{25223605} correspond to the two GitHub projects above.
+
+\parttitle{References}
+{\fontsize{9.9}{12}\selectfont
+\reftext{1}{M. P. Owen. \emph{Asymptotic first eigenvalue estimates for the biharmonic operator on a rectangle.} J. Differential Equations 136 (1997), 166--190. \href{https://arxiv.org/abs/math/9803011}{arXiv:math/9803011}.}
+\reftext{2}{D. Buoso and P. Freitas. \emph{Extremal eigenvalues of the Dirichlet biharmonic operator on rectangles.} Proc. Amer. Math. Soc. 148 (2020), 1109--1120. \href{https://doi.org/10.1090/proc/14792}{doi:10.1090/proc/14792}. \href{https://arxiv.org/abs/1908.06483}{arXiv:1908.06483}.}
+\reftext{3}{D. Krej\v ci\v r\'ik, V. Lotoreichik and R. Sannipoli. \emph{The square is the optimal Dirac rectangle.} Preprint, 14 December 2026. Introduction, pp. 1--3. \href{https://arxiv.org/abs/2612.22194}{arXiv:2612.22194}.}
+\reftext{4}{Kemparaju H. R. and P. K. Samal. \emph{Detailed numerical study of free vibration analysis of plates.} Research and Development in Machine Design 2(2) (2019), 1--11. \href{https://zenodo.org/records/3375109}{Zenodo 3375109}.}
+}
+\end{document}
+
